@@ -1,0 +1,75 @@
+I n d u s t r i a l  T r a i n i n g  K i t
+B a t c h :   2 0 2 6  |  P o w e r e d  b y  D e c o d e L a b s
+Generative AI
+P r o j e c t  1
+W E L C O M E  T O  T H E  T E A M !  🚀
+St ep in t o the r ole of an AI Engineer a t
+DecodeLabs . P r oject 1 is y our essen tial start:
+Cust om AI Cha tbot with Memory . This tr ack
+isn ' t about "just calling a basic API"—it 's about
+Sta t eful Ar chit ectur e . Bef or e y ou build comple x
+aut onomous ag en ts or RA G applica tions , y ou
+must mast er the f ounda tional mechanics of
+main taining an activ e in-memory arr a y t o st or e
+con v ersa tion hist ory , dynamically appending
+ev ery new in t er action t o the pa yload t o
+pr eserv e con t e xt . By completing this milest one ,
+y ou ar e pr o ving y ou can tr ansf orm a sta t eless
+LLM in t o a fully con t e xtual , liv e con v ersa tional
+t erminal thr ough pur e session sta t e lo gic. Let ’ s
+engineer a cha tbot tha t r emembers with
+absolut e accur acy .
+Project 1: 
+Custom AI Chatbot
+with Memory
+G o a l :  B u i l d  a  c o n v e r s a t i o n a l  t e r m i n a l
+o r  w e b  a p p  t h a t  r e m e m b e r s  p r e v i o u s
+u s e r  m e s s a g e s  d u r i n g  a  l i v e  s e s s i o n .
+K e y  R e q u i r e m e n t s :
+C o n n e c t  t o  a  f r o n t i e r  L L M  u s i n g  a n
+o f f i c i a l  S D K  A P I  k e y .
+M a i n t a i n  a n  a c t i v e  i n - m e m o r y  l i s t
+a r r a y  t o  s t o r e  t h e  c o n v e r s a t i o n
+h i s t o r y .
+A p p e n d  e v e r y  n e w  u s e r  i n p u t  a n d
+m o d e l  r e s p o n s e  t o  t h e  h i s t o r y
+p a y l o a d  t o  p r e s e r v e  c o n t e x t .
+K e y  S k i l l s :  A P I  i n t e g r a t i o n ,  s e s s i o n
+s t a t e  m a n a g e m e n t ,  c h a t  h i s t o r y
+m e c h a n i c s .
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+C O N C L U S I O N
+C O N C L U S I O N
+T h e  a b s o l u t e  b e s t  w a y  t o  m a s t e r  G e n e r a t i v e  A I  E n g i n e e r i n g  i s
+t h r o u g h  h a n d s - o n  s y s t e m  b u i l d i n g ,  n o t  j u s t  t h e o r y .  D o n ' t  j u s t
+a i m  t o  c o m p l e t e  t h e s e  p r o j e c t s ;  t a k e  t h e m  o n e  b y  o n e ,
+e x p e r i m e n t  w i t h  u n i q u e  s o l u t i o n s — l i k e  a d d i n g  a  l o g i c  l o o p  t o
+p r u n e  o l d e r  m e s s a g e s  w h e n  t h e  h i s t o r y  e x c e e d s  t h e  m o d e l ' s
+t o k e n  l i m i t ,  o r  d e s i g n i n g  a  c l e a n  t e r m i n a l  i n t e r f a c e — a n d  t r e a t
+e v e r y  o u t - o f - c o n t e x t  r e s p o n s e  o r  A P I  p a y l o a d  e r r o r  a s  a
+v a l u a b l e  l e a r n i n g  o p p o r t u n i t y .  A s  y o u  b u i l d  t h e s e  m i l e s t o n e s  a t
+D e c o d e L a b s ,  y o u  a r e  c r e a t i n g  a  r e a l - w o r l d  p o r t f o l i o  t h a t
+s h o w c a s e s  y o u r  A I  i n t e g r a t i o n  a n d  p r o d u c t i o n - l e v e l
+o r c h e s t r a t i o n  s k i l l s  t o  f u t u r e  e m p l o y e r s .  Y o u r  j o u r n e y  t o
+b e c o m i n g  a  p r o f e s s i o n a l  A I  E n g i n e e r  b e g i n s  r i g h t  h e r e ,  r i g h t
+n o w ,  w i t h  t h e  v e r y  f i r s t  c o n v e r s a t i o n a l  a r r a y  y o u  l o o p  t o d a y .
+T H A N K  Y O U  
+📞   + 9 1  9 2 3 6 0 1 1 8 8 7
+✉  d e c o d e l a b s . t e c h @ g m a i l . c o m
+🌎  w w w . d e c o d e l a b s . t e c h
+📍  G R E A T E R  L U C K N O W ,  I N D I A  

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot with Memory Payload Visualizer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar - Configuration Panel -->
+        <aside class="sidebar" id="sidebar-panel">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-brain-circuit logo-icon"></i>
+                    <span>DecodeLabs</span>
+                </div>
+                <div class="subtitle">Session State Chatbot</div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-key"></i> Connection Config</h3>
+                
+                <div class="form-group">
+                    <label for="api-key-input">Gemini API Key</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="api-key-input" placeholder="Paste Gemini API Key here..." autocomplete="off">
+                    </div>
+                    <span class="help-text" id="api-key-status-text">Checking for server-side key...</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-sliders"></i> Model Settings</h3>
+                
+                <div class="form-group">
+                    <label for="model-select">Active Model</label>
+                    <select id="model-select">
+                        <option value="gemini-3.5-flash" selected>Gemini 3.5 Flash (Default)</option>
+                        <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                        <option value="gemini-2.0-flash-lite">Gemini 2.0 Flash Lite</option>
+                        <option value="gemini-3-flash-preview">Gemini 3 Flash Preview</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="temperature-slider">Temperature: <span id="temperature-val">0.7</span></label>
+                    <input type="range" id="temperature-slider" min="0.0" max="2.0" step="0.1" value="0.7">
+                </div>
+
+                <div class="form-group">
+                    <label for="system-instruction-input">System Instruction</label>
+                    <textarea id="system-instruction-input" placeholder="e.g. You are a helpful AI assistant..." rows="3">You are a helpful, conversational, and precise AI assistant. You remember context from previous messages.</textarea>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-memory"></i> Memory Management</h3>
+                
+                <div class="form-group">
+                    <label for="prune-limit-input">Max History Messages (<span id="prune-limit-val">20</span>)</label>
+                    <input type="range" id="prune-limit-input" min="4" max="50" step="2" value="20">
+                    <span class="help-text">Older turns are auto-pruned to stay within limits.</span>
+                </div>
+
+                <button class="btn btn-danger" id="btn-clear-history">
+                    <i class="fa-solid fa-trash-can"></i> Reset Session Memory
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="version">Version 1.0.0</span>
+                <span class="status-indicator online" id="connection-status">
+                    <span class="pulse-dot"></span> Ready
+                </span>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div class="chat-header-info">
+                    <h2 id="chat-header-title">Live Chat Session</h2>
+                    <p class="status-summary" id="chat-status-summary">Messages in memory: 0 | Memory payload: 0 B</p>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="btn btn-secondary" id="btn-toggle-payload" title="Toggle Payload Visualizer">
+                        <i class="fa-solid fa-code"></i> Toggle Payload View
+                    </button>
+                </div>
+            </header>
+
+            <section class="messages-area" id="messages-list">
+                <!-- Welcome Message -->
+                <div class="welcome-banner" id="welcome-message-banner">
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h2>Welcome to DecodeLabs Custom AI Chatbot!</h2>
+                    <p>This application demonstrates <strong>Active In-Memory Session State Management</strong>. Every message sent and received is appended to a client-side history array, ensuring the LLM maintains perfect context.</p>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fa-solid fa-database"></i>
+                            <h4>In-Memory State</h4>
+                            <p>History payload is updated live and visible on the right panel.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-scissors"></i>
+                            <h4>Auto Pruning</h4>
+                            <p>Gracefully truncates older messages when the history grows large.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-gears"></i>
+                            <h4>Dynamic Config</h4>
+                            <p>Change model, system instructions, and temperature on the fly.</p>
+                        </div>
+                    </div>
+                    <p class="notice">Enter your query below to begin the session.</p>
+                </div>
+            </section>
+
+            <!-- Typing indicator -->
+            <div class="typing-indicator-container hidden" id="chat-typing-indicator">
+                <div class="typing-bubble">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <span class="indicator-text">Gemini is thinking...</span>
+            </div>
+
+            <!-- Input Form -->
+            <footer class="chat-input-area">
+                <form id="chat-form" class="chat-form">
+                    <textarea id="message-text-input" placeholder="Type a message... (Press Enter to send, Shift+Enter for new line)" rows="1" required></textarea>
+                    <button type="submit" class="btn btn-primary" id="btn-send-message" title="Send Message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </footer>
+        </main>
+
+        <!-- Right Side Panel - Live JSON Payload Visualizer -->
+        <section class="payload-visualizer" id="payload-panel">
+            <div class="payload-header">
+                <h3><i class="fa-solid fa-network-wired"></i> Live In-Memory Payload</h3>
+                <div class="payload-actions">
+                    <button class="btn btn-icon" id="btn-copy-payload" title="Copy Raw JSON">
+                        <i class="fa-solid fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="payload-desc">This panel displays the exact JSON array stored in the application's memory and sent as the payload to the Gemini API.</p>
+            <div class="payload-content">
+                <pre><code id="payload-json-display">[]</code></pre>
+            </div>
+            <div class="payload-footer">
+                <span id="payload-stats">0 turns | 0 total bytes</span>
+            </div>
+        </section>
+    </div>
+
+    <!-- Script imports -->
+    <script src="/static/js/chat.js"></script>
+</body>
+</html>
